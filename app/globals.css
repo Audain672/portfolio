@@ -1,4 +1,98 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #05060a; /* very dark */
+  --surface: rgba(255,255,255,0.03);
+  --glass: rgba(255,255,255,0.04);
+  --cyan: #00f0ff; /* electric cyan */
+  --violet: #9b5cff; /* neon violet */
+  --muted: #94a3b8;
+}
+
+html, body, #__next {
+  height: 100%;
+}
+body {
+  background: var(--bg);
+  color: #e6eef8;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* grid background */
+.bg-grid {
+  background-image: linear-gradient(transparent 1px, rgba(255,255,255,0.01) 1px), linear-gradient(90deg, transparent 1px, rgba(255,255,255,0.02) 1px);
+  background-size: 60px 60px, 60px 60px;
+  animation: gridScroll 30s linear infinite;
+}
+
+@keyframes gridScroll {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 0 600px, 600px 0; }
+}
+
+/* glass card */
+.glass {
+  background: rgba(15, 15, 20, 0.45);
+  border: 1px solid rgba(255,255,255,0.04);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* glow on hover */
+.glow:hover {
+  box-shadow: 0 10px 30px rgba(0,240,255,0.08), 0 0 40px rgba(155,92,255,0.03);
+}
+
+/* text gradients */
+.gradient-cyan {
+  background: linear-gradient(90deg, var(--cyan), #00b6ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.gradient-violet {
+  background: linear-gradient(90deg, var(--violet), #6b34ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* typewriter caret */
+@keyframes blinkCaret { 50% { border-color: transparent; } }
+.typewriter {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace;
+  font-weight: 700;
+  font-size: clamp(1.4rem, 4vw, 2.6rem);
+  color: #fff;
+  display: inline-block;
+  border-right: 2px solid var(--cyan);
+  padding-right: 6px;
+  animation: blinkCaret .8s step-end infinite;
+}
+
+/* small utilities */
+.glass-border {
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
 
 :root {
   --background: #ffffff;
